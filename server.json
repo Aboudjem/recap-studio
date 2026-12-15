@@ -13,7 +13,7 @@
     {
       "registryType": "mcpb",
       "identifier": "https://github.com/Aboudjem/recap-studio/releases/download/v0.6.4/recap-studio.mcpb",
-      "fileSha256": "aed2473c6a548dfd64d6e534a2cbd8b3636d2aa841f399f3391720a788946848",
+      "fileSha256": "78d06bddac5cff230f2fbb96773b19f3ab7372d38865e1ccf3458ac8053c4c6a",
       "transport": {
         "type": "stdio"
       }

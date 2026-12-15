@@ -4,7 +4,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { cpSync, existsSync, mkdtempSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, mkdirSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -53,6 +53,28 @@ const payload = (res) => JSON.parse(res.result.content[0].text);
 test("the committed bundle matches the sources", () => {
   const r = node([join(root, "scripts/build-bundle.mjs"), "--check"]);
   assert.equal(r.status, 0, r.stderr || r.stdout);
+});
+
+test("a missing output path never creates a default file or consumes the next flag", () => {
+  const project = realpathSync(mkdtempSync(join(tmpdir(), "recap-output-")));
+  const cli = join(root, "bin/recap.mjs");
+  const fixture = join(root, "fixtures/topics/latest-ai-models.json");
+  try {
+    for (const args of [
+      ["render", fixture, "-o"],
+      ["render", fixture, "--out", "--print"],
+      ["demo", "--out="],
+      ["example", "-o", " "],
+    ]) {
+      const r = node([cli, ...args], { cwd: project });
+      assert.equal(r.status, 2, args.join(" "));
+      assert.match(r.stderr, /-o.*--out.*path.*omit/i);
+      assert.equal(r.stdout, "");
+    }
+    assert.deepEqual(readdirSync(project), []);
+  } finally {
+    rmSync(project, { recursive: true, force: true });
+  }
 });
 
 test("plugin.json points the MCP server at a file the plugin ships", () => {

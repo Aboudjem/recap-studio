@@ -134,15 +134,17 @@ function parseFlags(args: string[]): { positional: string[]; flags: Record<strin
     const a = args[i]!;
     // --key=value is the form CI configs and Makefiles reach for first.
     const eq = a.startsWith("--") ? a.indexOf("=") : -1;
-    if (eq > 2) {
-      const key = VALUE_FLAGS[a.slice(0, eq)];
-      if (key) flags[key] = a.slice(eq + 1);
-      else flags[a.slice(2, eq)] = a.slice(eq + 1);
-      continue;
-    }
-    const valueKey = VALUE_FLAGS[a];
-    if (valueKey) flags[valueKey] = args[++i] ?? "";
-    else if (a.startsWith("--")) flags[a.slice(2)] = true;
+    const name = eq > 2 ? a.slice(0, eq) : a;
+    const valueKey = VALUE_FLAGS[name];
+    if (valueKey) {
+      const value = eq > 2 ? a.slice(eq + 1) : args[++i] ?? "";
+      // Do not write to a default file or treat the next option as a filename.
+      // Explicit --out=-name still supports paths starting with a dash.
+      if (valueKey === "out" && (!value.trim() || (eq <= 2 && value.startsWith("-")))) {
+        fail("-o/--out needs an output path. Supply a filename or omit the option to use the default.", 2);
+      }
+      flags[valueKey] = value;
+    } else if (a.startsWith("--")) flags[name.slice(2)] = eq > 2 ? a.slice(eq + 1) : true;
     else positional.push(a);
   }
   return { positional, flags };
