@@ -219,7 +219,7 @@ Chaque nombre ci-dessous sort d'une commande que vous pouvez lancer dans un clon
 
 | Affirmation | Nombre | Commande |
 |:--|:--|:--|
-| Tests qui passent | 115 | `npm run test:count` |
+| Tests qui passent | 116 | `npm run test:count` |
 | Balises script dans une page rendue | 0 | `node bin/recap.mjs demo` |
 | Taille de la page de démo | 49.8 KB | `node bin/recap.mjs demo` |
 | Score du contenu de démo | 9.7/10 | `node bin/recap.mjs validate fixtures/topics/latest-ai-models.json` |

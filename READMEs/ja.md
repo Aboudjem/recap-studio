@@ -219,7 +219,7 @@ CLI と MCP サーバーは、依存関係のない 1 つのコミット済み�
 
 | 主張 | 数値 | コマンド |
 |:--|:--|:--|
-| 成功するテスト | 115 | `npm run test:count` |
+| 成功するテスト | 116 | `npm run test:count` |
 | 生成ページ内の script タグ | 0 | `node bin/recap.mjs demo` |
 | デモページのサイズ | 49.8 KB | `node bin/recap.mjs demo` |
 | デモ内容のスコア | 9.7/10 | `node bin/recap.mjs validate fixtures/topics/latest-ai-models.json` |

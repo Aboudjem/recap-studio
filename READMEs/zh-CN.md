@@ -219,7 +219,7 @@ CLI 和 MCP 服务器是同一个已提交的文件 `bin/recap.mjs`，没有任�
 
 | 论断 | 数字 | 命令 |
 |:--|:--|:--|
-| 通过的测试 | 115 | `npm run test:count` |
+| 通过的测试 | 116 | `npm run test:count` |
 | 渲染页面中的 script 标签 | 0 | `node bin/recap.mjs demo` |
 | 演示页面大小 | 49.8 KB | `node bin/recap.mjs demo` |
 | 演示内容的分数 | 9.7/10 | `node bin/recap.mjs validate fixtures/topics/latest-ai-models.json` |

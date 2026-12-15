@@ -222,7 +222,7 @@ Each number below comes from a command you can run in a clone.
 
 | Claim                               | Number  | Command                                                                           |
 | :---------------------------------- | :------ | :-------------------------------------------------------------------------------- |
-| Tests pass                          | 115     | `npm run test:count` (runs `npm test`, prints the total)                          |
+| Tests pass                          | 116     | `npm run test:count` (runs `npm test`, prints the total)                          |
 | Script tags in a rendered page      | 0       | `node bin/recap.mjs demo`                                                         |
 | Demo page size                      | 49.8 KB | `node bin/recap.mjs demo`                                                         |
 | Score of the demo content           | 9.7/10  | `node bin/recap.mjs validate fixtures/topics/latest-ai-models.json`               |
