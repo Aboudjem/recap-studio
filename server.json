@@ -3,7 +3,7 @@
   "name": "io.github.Aboudjem/recap-studio",
   "title": "Recap Studio",
   "description": "Render and score one HTML page that explains your work or a topic. Opens offline, no JavaScript.",
-  "version": "0.6.4",
+  "version": "0.6.5",
   "repository": {
     "url": "https://github.com/Aboudjem/recap-studio",
     "source": "github"
@@ -12,8 +12,8 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/Aboudjem/recap-studio/releases/download/v0.6.4/recap-studio.mcpb",
-      "fileSha256": "78d06bddac5cff230f2fbb96773b19f3ab7372d38865e1ccf3458ac8053c4c6a",
+      "identifier": "https://github.com/Aboudjem/recap-studio/releases/download/v0.6.5/recap-studio.mcpb",
+      "fileSha256": "8028fc0c2434fe3bc1dce0168195dbe3e45a45289e51e9c16738e5c39fe4fd2f",
       "transport": {
         "type": "stdio"
       }

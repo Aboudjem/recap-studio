@@ -1,6 +1,6 @@
 {
   "name": "recap-studio",
-  "version": "0.6.4",
+  "version": "0.6.5",
   "private": true,
   "description": "Understand what was done: one HTML page from your git session or a topic. Double-click to open. Works offline, no JavaScript.",
   "license": "MIT",

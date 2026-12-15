@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.5] - 2026-12-16
+
+### Fixed
+
+- `render`, `demo` and `example` now exit 2 with a hint when `-o` or `--out` lacks a path. They leave files untouched, including when another option follows. Omit the output option to keep the default behavior.
+
 ## [0.6.4] - 2026-11-17
 
 Pick your agent, install for all your projects, and two CLI fixes.
