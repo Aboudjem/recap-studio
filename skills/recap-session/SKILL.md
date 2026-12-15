@@ -1,6 +1,6 @@
 ---
 name: recap-session
-description: Use when the user types /recap session, /recap repo, /recap session --deep, or asks Recap Studio to "explain my coding session", "summarize this branch", "wrap up what we built", or "explain what changed". Produces a one-page page that explains a large coding session or repository change to a smart beginner in under 5 minutes.
+description: Use when the user types /recap session, /recap repo, /recap session --deep, or asks Recap Studio to "explain my coding session", "summarize this branch", "wrap up what we built", or "explain what changed", or asks for a standalone HTML summary of a branch or recent commits to send to someone. Produces a one-page page that explains a large coding session or repository change to a smart beginner in under 5 minutes.
 arguments:
   - name: ref
     description: Optional git ref (commit, branch, range). Default = HEAD~10..HEAD.
