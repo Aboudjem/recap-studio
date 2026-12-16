@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- `render`, `demo` and `example` now exit 2 with a hint when `-o` or `--out` lacks a path. They leave files untouched, including when another option follows. Omit the output option to keep the default behavior.
+- Every command that takes `-o` or `--out` (`render`, `demo`, `example` and `validate`) now exits 2 with a hint when the option lacks a path. They leave files untouched, including when another option follows. `-o -` is rejected too (before, it wrote a file named `-`). Omit the output option to keep the default behavior.
 
 ## [0.6.4] - 2026-11-17
 
